@@ -6,6 +6,7 @@ class Node():
 class LinkedList():
     def __init__(self):
         self.head = None
+
     def insert_first(self, x):
         if self.head is None:
             self.head = Node(x)
@@ -42,14 +43,14 @@ class LinkedList():
         if self.head is None:
             print("LinkedList is empty")
             return
-        if self.head==x:
+        if self.head.data==x:
             a=Node(y)
             a.next=self.head
             self.head=a
             return
         c=self.head
         while c.next!=None:
-            if c.data==x:
+            if c.next.data==x:
                 a=Node(y)
                 a.next=c.next
                 c.next=a
@@ -93,10 +94,47 @@ class LinkedList():
                     c.next=c.next.next
                     del a
                     return
-                c=c.next
+            c=c.next
         print("x is not in linked list")
 
     def del_befor (self, x):
+        if self.head is None or self.head.next is None:
+            print("LinkedList too short")
+            return
+        if self.head.next.data==x:
+            self.delete_first()
+            return
+
+        c=self.head
+        while c.next and c.next.next!=None:
+            if c.next.next.data==x:
+                c.next=c.next.next
+                return
+            c = c.next
+        print("x is not in linked list")
+
+    def del_x(self, x):
         if self.head is None:
             print("LinkedList is empty")
+            return
+        if self.head.data==x:
+            self.del_first()
+            return
+
+        c=self.head
+        while c.next!=None:
+            if c.next.data==x:
+                c.next=c.next.next
+                return
+            c = c.next
+        print("x is not in linked list")
+
+
+
+    def del_all(self):
+        while self.head != None:
+            a = self.head
+            self.head = a.next
+            del a
+
 
